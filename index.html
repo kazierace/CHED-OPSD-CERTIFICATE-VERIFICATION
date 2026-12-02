@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Official Public Certificate Verification Portal of the Commission on Higher Education — Office of Programs and Standards Development (CHED-OPSD).">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>CHED-OPSD Official Certificate Verification Portal</title>
+  <style>
+    :root {
+      --ched-navy: #00205B;
+      --ched-navy-dark: #00153D;
+      --ched-gold: #C8A236;
+      --ched-gold-soft: #F6EFE0;
+      --paper-bg: #F7F6F2;
+      --surface: #FFFFFF;
+      --surface-subtle: #F8FAFC;
+      --border-hairline: #E2E0D8;
+      --border-strong: #CBD5E1;
+      --ink-primary: #111827;
+      --ink-secondary: #475569;
+      --ink-muted: #64748B;
+      --valid-bg: #ECFDF5;
+      --valid-border: #A7F3D0;
+      --valid-ink: #065F46;
+      --revoked-bg: #FEF2F2;
+      --revoked-border: #FECACA;
+      --revoked-ink: #991B1B;
+      --superseded-bg: #FFFBEB;
+      --superseded-border: #FDE68A;
+      --superseded-ink: #92400E;
+      --neutral-bg: #F8FAFC;
+      --neutral-border: #CBD5E1;
+      --neutral-ink: #334155;
+      --font-serif: Georgia, "Times New Roman", Cambria, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--paper-bg);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Institutional Header */
+    .site-header {
+      background-color: var(--ched-navy);
+      color: #FFFFFF;
+      border-bottom: 3px solid var(--ched-gold);
+    }
+
+    .header-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .seal-frame {
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .seal-frame svg {
+      width: 58px;
+      height: 58px;
+      display: block;
+    }
+
+    .brand-copy {
+      min-width: 0;
+    }
+
+    .brand-republic {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #E2E8F0;
+      margin: 0 0 2px 0;
+    }
+
+    .brand-commission {
+      font-family: var(--font-serif);
+      font-size: clamp(1.05rem, 2.6vw, 1.35rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #FFFFFF;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .brand-office {
+      font-size: 13px;
+      color: #FDE68A;
+      margin: 3px 0 0 0;
+      font-weight: 500;
+    }
+
+    /* Main Content */
+    .main-container {
+      flex: 1;
+      width: 100%;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 32px 20px 48px 20px;
+    }
+
+    .intro-block {
+      margin-bottom: 24px;
+    }
+
+    .portal-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3.5vw, 2rem);
+      font-weight: 700;
+      color: var(--ched-navy);
+      margin: 0 0 8px 0;
+      line-height: 1.25;
+      text-wrap: balance;
+    }
+
+    .portal-lead {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink-secondary);
+      max-width: 68ch;
+    }
+
+    /* Primary Verification Card */
+    .verify-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      padding: 24px;
+    }
+
+    .lookup-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .field-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .input-row {
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .query-input {
+      flex: 1;
+      min-width: 0;
+      min-height: 48px;
+      padding: 10px 14px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 15px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .query-input::placeholder {
+      text-transform: none;
+      letter-spacing: normal;
+      color: #94A3B8;
+      font-family: var(--font-sans);
+      font-size: 14px;
+    }
+
+    .query-input:focus {
+      outline: none;
+      border-color: var(--ched-navy);
+      box-shadow: 0 0 0 3px rgba(0, 32, 91, 0.14);
+    }
+
+    .btn-primary {
+      min-height: 48px;
+      padding: 10px 22px;
+      background-color: var(--ched-navy);
+      color: #FFFFFF;
+      border: 1px solid var(--ched-navy);
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 150ms ease, transform 120ms ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--ched-navy-dark);
+    }
+
+    .btn-primary:focus-visible,
+    .btn-secondary:focus-visible {
+      outline: 2px solid var(--ched-gold);
+      outline-offset: 2px;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      min-height: 42px;
+      padding: 8px 16px;
+      background-color: #FFFFFF;
+      color: var(--ched-navy);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-subtle);
+      border-color: var(--ched-navy);
+    }
+
+    .field-hint {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Result Region */
+    .result-region {
+      margin-top: 24px;
+    }
+
+    .result-divider {
+      border: 0;
+      border-top: 1px solid var(--border-hairline);
+      margin: 24px 0;
+    }
+
+    .loading-panel {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 20px;
+      border-radius: 8px;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--surface-subtle);
+      color: var(--ched-navy);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .spinner {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 2.5px solid #CBD5E1;
+      border-top-color: var(--ched-navy);
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .spinner { animation: none; }
+    }
+
+    .status-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--neutral-border);
+      background-color: var(--neutral-bg);
+      color: var(--neutral-ink);
+    }
+
+    .status-banner--valid {
+      background-color: var(--valid-bg);
+      border-color: var(--valid-border);
+      color: var(--valid-ink);
+    }
+
+    .status-banner--revoked {
+      background-color: var(--revoked-bg);
+      border-color: var(--revoked-border);
+      color: var(--revoked-ink);
+    }
+
+    .status-banner--superseded {
+      background-color: var(--superseded-bg);
+      border-color: var(--superseded-border);
+      color: var(--superseded-ink);
+    }
+
+    .status-banner--error {
+      background-color: var(--revoked-bg);
+      border-color: var(--revoked-border);
+      color: var(--revoked-ink);
+    }
+
+    .status-icon {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .status-heading {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .status-subtext {
+      margin: 4px 0 0 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .test-notice {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid #BFDBFE;
+      background-color: #EFF6FF;
+      color: #1E3A8A;
+      font-size: 13px;
+    }
+
+    /* Official Registry Definition List */
+    .record-dl {
+      margin: 20px 0 0 0;
+      padding: 0;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .record-row {
+      display: grid;
+      grid-template-columns: 210px 1fr;
+      gap: 12px;
+      padding: 12px 4px;
+      border-bottom: 1px solid var(--border-hairline);
+      align-items: baseline;
+    }
+
+    .record-term {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .record-value {
+      font-size: 14.5px;
+      color: var(--ink-primary);
+      margin: 0;
+      word-break: break-word;
+    }
+
+    .record-value--strong {
+      font-weight: 700;
+      color: var(--ched-navy);
+      font-size: 15.5px;
+    }
+
+    .record-value--mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--ched-navy);
+      font-size: 14px;
+    }
+
+    .record-actions {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .meta-caption {
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* Guidance Section */
+    .guidance-section {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-hairline);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .guidance-heading {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ched-navy);
+      margin: 0 0 6px 0;
+    }
+
+    .guidance-text {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border-hairline);
+      background-color: var(--surface);
+      padding: 18px 20px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+
+    /* Mobile Reflow */
+    @media (max-width: 640px) {
+      .header-inner {
+        padding: 14px 16px;
+        gap: 12px;
+      }
+
+      .seal-frame, .seal-frame svg {
+        width: 48px;
+        height: 48px;
+      }
+
+      .main-container {
+        padding: 20px 16px 36px 16px;
+      }
+
+      .verify-card {
+        padding: 18px 16px;
+      }
+
+      .input-row {
+        flex-direction: column;
+      }
+
+      .btn-primary {
+        width: 100%;
+      }
+
+      .record-row {
+        grid-template-columns: 1fr;
+        gap: 3px;
+        padding: 10px 0;
+      }
+
+      .guidance-section {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+    }
+
+    /* Clean Print Verification Receipt */
+    @media print {
+      body {
+        background-color: #FFFFFF;
+      }
+      .lookup-form,
+      .record-actions,
+      .guidance-section,
+      .no-print {
+        display: none !important;
+      }
+      .verify-card {
+        border: none;
+        padding: 0;
+      }
+      .site-header {
+        background-color: #FFFFFF !important;
+        color: #00205B !important;
+        border-bottom: 2px solid #00205B;
+      }
+      .brand-republic, .brand-commission, .brand-office {
+        color: #00205B !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="seal-frame" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="CHED Seal">
+            <defs>
+              <path id="chedTopArc" d="M 88,308 A 156,156 0 1,1 312,308"/>
+              <path id="chedBotArc1" d="M 82,299 A 154,154 0 0,0 318,299"/>
+              <path id="chedBotArc2" d="M 74,316 A 172,172 0 0,0 326,316"/>
+            </defs>
+            <circle cx="200" cy="200" r="192" fill="#FFFFFF" stroke="#C8A236" stroke-width="8"/>
+            <circle cx="200" cy="200" r="138" fill="none" stroke="#003399" stroke-width="3.5"/>
+            <circle cx="200" cy="200" r="131" fill="#003399"/>
+            <text font-family="Georgia, Times New Roman, serif" font-weight="700" font-size="24" fill="#111111" letter-spacing="1.4">
+              <textPath href="#chedTopArc" startOffset="50%" text-anchor="middle">COMMISSION ON HIGHER EDUCATION</textPath>
+            </text>
+            <text font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="11.5" fill="#111111" letter-spacing="1">
+              <textPath href="#chedBotArc1" startOffset="50%" text-anchor="middle">OFFICE OF THE PRESIDENT</textPath>
+            </text>
+            <text font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="11.5" fill="#111111" letter-spacing="1.2">
+              <textPath href="#chedBotArc2" startOffset="50%" text-anchor="middle">OF THE PHILIPPINES</textPath>
+            </text>
+            <g fill="#FFD100">
+              <polygon points="200,90 190,148 210,148"/>
+              <polygon points="145,104 176,154 192,145"/>
+              <polygon points="255,104 208,145 224,154"/>
+              <polygon points="108,146 164,174 172,158"/>
+              <polygon points="292,146 228,158 236,174"/>
+              <polygon points="98,200 160,198 160,182"/>
+              <polygon points="302,200 240,182 240,198"/>
+              <circle cx="200" cy="192" r="34"/>
+            </g>
+            <polygon points="200,212 118,274 282,274" fill="#C8102E"/>
+            <path d="M 181,275 L 181,259 A 19,19 0 0,1 219,259 L 219,275 Z" fill="#003399"/>
+            <text x="200" y="303" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="21" fill="#FFFFFF" letter-spacing="2">1994</text>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <p class="brand-republic">Republic of the Philippines</p>
+          <h1 class="brand-commission">Commission on Higher Education</h1>
+          <p class="brand-office">Office of Programs and Standards Development (OPSD)</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <div class="intro-block">
+        <h2 class="portal-title">Official Certificate Verification Portal</h2>
+        <p class="portal-lead">
+          Verify the authenticity and current standing of certificates issued by the Office of Programs and Standards Development. No account or sign-in is required.
+        </p>
+      </div>
+
+      <section class="verify-card" aria-label="Certificate Verification Lookup">
+        <form id="verifyForm" class="lookup-form" novalidate>
+          <label for="certQueryInput" class="field-label">
+            Certificate Control Number or Verification Reference ID
+          </label>
+          <div class="input-row">
+            <input
+              id="certQueryInput"
+              name="query"
+              type="text"
+              class="query-input"
+              inputmode="text"
+              autocomplete="off"
+              autocapitalize="characters"
+              spellcheck="false"
+              maxlength="80"
+              placeholder="e.g., CHED-OPSD-OBE-2026-0001 or VER-XXXXXXXXXXXX"
+              aria-describedby="queryHint"
+              required
+            >
+            <button id="verifySubmitBtn" type="submit" class="btn-primary">
+              Verify Certificate
+            </button>
+          </div>
+          <p id="queryHint" class="field-hint">
+            Enter the Control Number printed on the lower left of the certificate, or scan the certificate QR code to verify automatically.
+          </p>
+        </form>
+
+        <div id="resultRegion" class="result-region" aria-live="polite" aria-atomic="true"></div>
+
+        <div class="guidance-section">
+          <div>
+            <h3 class="guidance-heading">Privacy &amp; Public Data Scope</h3>
+            <p class="guidance-text">
+              For recipient data privacy, this portal displays only official verification details (certificate status, recipient name, certificate type, event title, training hours, date issued, and issuing office). Personal email addresses and internal documents are never exposed.
+            </p>
+          </div>
+          <div>
+            <h3 class="guidance-heading">Questions or Discrepancies</h3>
+            <p class="guidance-text">
+              If a certificate is reported as Revoked, Superseded, or Not Found, confirm the exact characters and hyphens printed on the document or contact the CHED Office of Programs and Standards Development for confirmation.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>Commission on Higher Education — Office of Programs and Standards Development (CHED-OPSD)</span>
+        <span>Public Read-Only Verification Service · No Sign-In Required</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /**
+       * =====================================================================
+       * PUBLIC VERIFICATION BACKEND CONFIGURATION
+       * =====================================================================
+       * Replace the placeholder below with your deployed read-only Google Apps
+       * Script Web App URL (ending in /exec) from PublicVerifier.gs.
+       *
+       * IMPORTANT:
+       *   - Use ONLY a read-only public verification /exec endpoint.
+       *   - Never place administrative API tokens or secrets in this file.
+       */
+      const VERIFICATION_CONFIG = {
+        PUBLIC_VERIFY_API_URL: 'https://script.google.com/macros/s/AKfycbzIbPWagjAyaiyfP2x-pzg-y3OeO9IpaEJwi2OGDibQnx5fvR0igiHFLVHnHJj1cTNw/exec',
+        REQUEST_TIMEOUT_MS: 20000,
+        MIN_QUERY_INTERVAL_MS: 1200,
+        RESULT_CACHE_TTL_MS: 5 * 60 * 1000,
+      };
+
+      const QUERY_RE = /^[A-Z0-9-]{8,80}$/;
+      const APPS_SCRIPT_EXEC_RE = /^https:\/\/script\.google\.com\/macros\/(?:a\/[^/]+\/)?s\/[A-Za-z0-9_-]+\/exec$/;
+
+      const formEl = document.getElementById('verifyForm');
+      const inputEl = document.getElementById('certQueryInput');
+      const submitBtnEl = document.getElementById('verifySubmitBtn');
+      const resultRegionEl = document.getElementById('resultRegion');
+
+      const resultCache = new Map();
+      let lastRequestAt = 0;
+      let isBusy = false;
+
+      // Anonymous per-session key for fair rate-limiting (zero personal data, zero cookies)
+      const sessionClientKey = (function () {
+        try {
+          const existing = sessionStorage.getItem('ched_opsd_pub_ck');
+          if (existing && /^[a-zA-Z0-9_-]{8,32}$/.test(existing)) return existing;
+          const bytes = new Uint8Array(9);
+          if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+            window.crypto.getRandomValues(bytes);
+          } else {
+            for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+          }
+          const key = Array.from(bytes, function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+          sessionStorage.setItem('ched_opsd_pub_ck', key);
+          return key;
+        } catch (_e) {
+          return 'anon' + String(Date.now()).slice(-8);
+        }
+      })();
+
+      function clearNode(node) {
+        while (node.firstChild) node.removeChild(node.firstChild);
+      }
+
+      function createEl(tag, attrs, children) {
+        const node = document.createElement(tag);
+        if (attrs) {
+          Object.keys(attrs).forEach(function (k) {
+            const val = attrs[k];
+            if (val === undefined || val === null || val === false) return;
+            if (k === 'className') node.className = val;
+            else if (k === 'text') node.textContent = val;
+            else if (k === 'onClick') node.addEventListener('click', val);
+            else node.setAttribute(k, String(val));
+          });
+        }
+        if (Array.isArray(children)) {
+          children.forEach(function (ch) {
+            if (!ch) return;
+            if (typeof ch === 'string') node.appendChild(document.createTextNode(ch));
+            else node.appendChild(ch);
+          });
+        }
+        return node;
+      }
+
+      function createStatusIcon(kind) {
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '2.2');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        svg.setAttribute('class', 'status-icon');
+        svg.setAttribute('aria-hidden', 'true');
+
+        function addPath(tag, attrs) {
+          const el = document.createElementNS(svgNS, tag);
+          Object.keys(attrs).forEach(function (k) { el.setAttribute(k, attrs[k]); });
+          svg.appendChild(el);
+        }
+
+        if (kind === 'valid') {
+          addPath('circle', { cx: '12', cy: '12', r: '10' });
+          addPath('path', { d: 'M8 12.5l2.5 2.5L16 9.5' });
+        } else if (kind === 'revoked' || kind === 'error') {
+          addPath('circle', { cx: '12', cy: '12', r: '10' });
+          addPath('line', { x1: '15', y1: '9', x2: '9', y2: '15' });
+          addPath('line', { x1: '9', y1: '9', x2: '15', y2: '15' });
+        } else if (kind === 'superseded') {
+          addPath('path', { d: 'M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z' });
+          addPath('line', { x1: '12', y1: '9', x2: '12', y2: '13' });
+          addPath('line', { x1: '12', y1: '17', x2: '12.01', y2: '17' });
+        } else {
+          addPath('circle', { cx: '11', cy: '11', r: '8' });
+          addPath('line', { x1: '21', y1: '21', x2: '16.65', y2: '16.65' });
+        }
+        return svg;
+      }
+
+      function formatDisplayDate(isoString) {
+        const raw = String(isoString || '').trim();
+        if (!raw) return '—';
+        const d = new Date(raw);
+        if (Number.isNaN(d.getTime())) return raw;
+        try {
+          return d.toLocaleDateString('en-PH', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+          });
+        } catch (_e) {
+          return d.toISOString().slice(0, 10);
+        }
+      }
+
+      function formatVerifiedTimestamp(isoString) {
+        const d = isoString ? new Date(isoString) : new Date();
+        if (Number.isNaN(d.getTime())) return '';
+        try {
+          return d.toLocaleString('en-PH', {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+          });
+        } catch (_e) {
+          return d.toISOString();
+        }
+      }
+
+      function setBusy(busy) {
+        isBusy = busy;
+        submitBtnEl.disabled = busy;
+        submitBtnEl.textContent = busy ? 'Verifying…' : 'Verify Certificate';
+      }
+
+      function renderLoading(queryLabel) {
+        clearNode(resultRegionEl);
+        resultRegionEl.appendChild(createEl('hr', { className: 'result-divider' }));
+        resultRegionEl.appendChild(
+          createEl('div', { className: 'loading-panel', role: 'status' }, [
+            createEl('span', { className: 'spinner', 'aria-hidden': 'true' }),
+            createEl('span', {
+              text: 'Verifying "' + queryLabel + '" against the official CHED-OPSD certificate registry…',
+            }),
+          ])
+        );
+      }
+
+      function renderMessageCard(kind, heading, subtext, extraNode) {
+        clearNode(resultRegionEl);
+        resultRegionEl.appendChild(createEl('hr', { className: 'result-divider' }));
+
+        const bannerClass =
+          kind === 'valid'
+            ? 'status-banner status-banner--valid'
+            : kind === 'revoked'
+              ? 'status-banner status-banner--revoked'
+              : kind === 'superseded'
+                ? 'status-banner status-banner--superseded'
+                : kind === 'error'
+                  ? 'status-banner status-banner--error'
+                  : 'status-banner';
+
+        resultRegionEl.appendChild(
+          createEl('div', { className: bannerClass, role: 'status' }, [
+            createStatusIcon(kind),
+            createEl('div', {}, [
+              createEl('h3', { className: 'status-heading', text: heading }),
+              createEl('p', { className: 'status-subtext', text: subtext }),
+            ]),
+          ])
+        );
+
+        if (extraNode) resultRegionEl.appendChild(extraNode);
+      }
+
+      function buildRecordDetailList(rec, verifiedAt) {
+        const dl = createEl('dl', { className: 'record-dl' });
+
+        function addRow(label, value, valueClass) {
+          if (value === undefined || value === null || String(value).trim() === '') return;
+          dl.appendChild(
+            createEl('div', { className: 'record-row' }, [
+              createEl('dt', { className: 'record-term', text: label }),
+              createEl('dd', { className: 'record-value' + (valueClass ? ' ' + valueClass : ''), text: String(value) }),
+            ])
+          );
+        }
+
+        addRow(
+          'Verification Status',
+          rec.status === 'Valid'
+            ? rec.isTestCertificate
+              ? 'Valid (Test Certificate)'
+              : 'Valid — Authentic Official Record'
+            : rec.status === 'Revoked'
+              ? 'Revoked'
+              : 'Superseded',
+          'record-value--strong'
+        );
+        addRow('Certificate Control Number', rec.controlNumber, 'record-value--mono');
+        addRow('Verification Reference ID', rec.verificationId, 'record-value--mono');
+        addRow('Recipient Name', rec.recipientName, 'record-value--strong');
+        addRow('Certificate Type', rec.certificateType);
+        addRow('Event / Activity', rec.eventName);
+        if (rec.dateVenue) addRow('Date & Venue', rec.dateVenue);
+        if (Number(rec.trainingHours) > 0) addRow('Training Hours', String(rec.trainingHours) + ' hour(s)');
+        addRow('Date Issued', formatDisplayDate(rec.issuedAt));
+        addRow('Issuing Office', rec.issuingOffice || 'Office of Programs and Standards Development (CHED-OPSD)');
+        if (rec.status === 'Revoked' && rec.revokedReason) {
+          addRow('Revocation Notice', rec.revokedReason);
+        }
+        if (rec.status === 'Superseded' && rec.supersededBy) {
+          addRow('Replaced By Control Number', rec.supersededBy, 'record-value--mono');
+        }
+        if (verifiedAt) {
+          addRow('Verified On', formatVerifiedTimestamp(verifiedAt));
+        }
+
+        return dl;
+      }
+
+      function renderCertificateResult(data) {
+        const rec = data.record;
+        const status = String(data.status || (rec && rec.status) || 'Not Found');
+
+        if (!rec || status === 'Not Found') {
+          renderMessageCard(
+            'notfound',
+            'Certificate Not Found',
+            data.message ||
+              'No matching certificate record was found in the CHED-OPSD registry. Please verify the exact control number, including hyphens, or scan the QR code printed on the certificate.'
+          );
+          return;
+        }
+
+        let kind = 'valid';
+        let heading = 'Valid Certificate';
+        let subtext =
+          data.message || 'This certificate is recorded as valid in the official CHED-OPSD issuance registry.';
+
+        if (status === 'Revoked') {
+          kind = 'revoked';
+          heading = 'Certificate Revoked';
+          subtext =
+            rec.revokedReason
+              ? 'This certificate has been revoked by the issuing office. Reason: ' + rec.revokedReason
+              : 'This certificate has been revoked by the issuing office and is no longer valid.';
+        } else if (status === 'Superseded') {
+          kind = 'superseded';
+          heading = 'Certificate Superseded';
+          subtext = rec.supersededBy
+            ? 'This certificate has been replaced by a newer certificate (' + rec.supersededBy + ').'
+            : 'This certificate has been superseded by an updated replacement certificate.';
+        }
+
+        const wrapper = createEl('div', {});
+
+        if (rec.isTestCertificate) {
+          wrapper.appendChild(
+            createEl('div', {
+              className: 'test-notice',
+              text: 'Test Certificate Notice: This record was issued under a designated Test Event for system validation and is not an official participant credential.',
+            })
+          );
+        }
+
+        wrapper.appendChild(buildRecordDetailList(rec, data.verifiedAt || new Date().toISOString()));
+
+        const actionsRow = createEl('div', { className: 'record-actions no-print' });
+
+        if (status === 'Superseded' && rec.supersededBy) {
+          actionsRow.appendChild(
+            createEl('button', {
+              type: 'button',
+              className: 'btn-primary',
+              text: 'Verify Replacement (' + rec.supersededBy + ')',
+              onClick: function () {
+                inputEl.value = rec.supersededBy;
+                executeVerification({ code: rec.supersededBy, vid: '' }, { updateUrl: true });
+              },
+            })
+          );
+        }
+
+        actionsRow.appendChild(
+          createEl('button', {
+            type: 'button',
+            className: 'btn-secondary',
+            text: 'Print Verification Receipt',
+            onClick: function () {
+              window.print();
+            },
+          })
+        );
+
+        actionsRow.appendChild(
+          createEl('button', {
+            type: 'button',
+            className: 'btn-secondary',
+            text: 'Verify Another Certificate',
+            onClick: function () {
+              inputEl.value = '';
+              clearNode(resultRegionEl);
+              try {
+                window.history.replaceState({}, '', window.location.pathname);
+              } catch (_e) {
+                // Ignore history errors on file:// origins
+              }
+              inputEl.focus();
+            },
+          })
+        );
+
+        wrapper.appendChild(actionsRow);
+        wrapper.appendChild(
+          createEl('p', {
+            className: 'meta-caption',
+            text: 'Verification results are retrieved live in read-only mode from the authoritative CHED-OPSD issuance registry.',
+          })
+        );
+
+        renderMessageCard(kind, heading, subtext, wrapper);
+      }
+
+      function getConfiguredEndpoint() {
+        const raw = String(VERIFICATION_CONFIG.PUBLIC_VERIFY_API_URL || '').trim();
+        if (!raw || raw.indexOf('PASTE_YOUR_') === 0) {
+          return {
+            ok: false,
+            error:
+              'This public verification portal has not yet been linked to its read-only Google Apps Script endpoint. Set PUBLIC_VERIFY_API_URL in index.html before publishing.',
+          };
+        }
+        if (!APPS_SCRIPT_EXEC_RE.test(raw)) {
+          return {
+            ok: false,
+            error:
+              'The configured verification service endpoint is not a valid HTTPS Google Apps Script Web App (/exec) URL.',
+          };
+        }
+        return { ok: true, url: raw };
+      }
+
+      async function executeVerification(queryObj, options) {
+        const opts = options || {};
+        const vid = String((queryObj && queryObj.vid) || '').trim().toUpperCase();
+        const code = String((queryObj && queryObj.code) || '').trim().toUpperCase();
+        const primary = vid || code;
+
+        if (!primary || !QUERY_RE.test(primary)) {
+          renderMessageCard(
+            'notfound',
+            'Invalid Certificate Identifier',
+            'Enter a valid Certificate Control Number (e.g., CHED-OPSD-OBE-2026-0001) or Verification Reference ID (8–80 letters, numbers, and hyphens).'
+          );
+          return;
+        }
+
+        const endpointCheck = getConfiguredEndpoint();
+        if (!endpointCheck.ok) {
+          renderMessageCard('error', 'Verification Service Configuration Required', endpointCheck.error);
+          return;
+        }
+
+        if (opts.updateUrl) {
+          try {
+            const qp = new URLSearchParams();
+            if (vid) qp.set('vid', vid);
+            else qp.set('code', code);
+            window.history.replaceState({}, '', window.location.pathname + '?' + qp.toString());
+          } catch (_e) {
+            // Ignore on restricted origins
+          }
+        }
+
+        // Serve from short-lived client cache to prevent duplicate rapid lookups
+        const cacheKey = (vid ? 'vid:' + vid : 'code:' + code);
+        const cached = resultCache.get(cacheKey);
+        if (cached && Date.now() - cached.savedAt < VERIFICATION_CONFIG.RESULT_CACHE_TTL_MS) {
+          renderCertificateResult(cached.data);
+          return;
+        }
+
+        // Gentle client-side pacing to prevent accidental double-submits or rapid probing
+        const elapsed = Date.now() - lastRequestAt;
+        if (!opts.isAutoLoad && elapsed < VERIFICATION_CONFIG.MIN_QUERY_INTERVAL_MS) {
+          renderMessageCard(
+            'notfound',
+            'Please Wait a Moment',
+            'Please pause briefly before submitting another verification lookup.'
+          );
+          return;
+        }
+
+        if (isBusy) return;
+        lastRequestAt = Date.now();
+        setBusy(true);
+        renderLoading(primary);
+
+        const params = new URLSearchParams();
+        params.set('action', 'public_verify');
+        if (vid) params.set('vid', vid);
+        else params.set('code', code);
+        params.set('ck', sessionClientKey);
+
+        const targetUrl = endpointCheck.url + '?' + params.toString();
+        const controller = typeof AbortController === 'function' ? new AbortController() : null;
+        const timeoutId = controller
+          ? window.setTimeout(function () { controller.abort(); }, VERIFICATION_CONFIG.REQUEST_TIMEOUT_MS)
+          : null;
+
+        try {
+          /**
+           * CRITICAL FOR INSTITUTIONAL WORKSPACE ACCOUNTS & MOBILE BROWSERS:
+           *   - Simple GET with NO custom headers (avoids CORS preflight).
+           *   - credentials: 'omit' (prevents browser from sending institutional Google session
+           *     cookies that trigger Workspace multi-account redirects).
+           *   - redirect: 'follow' (follows Google Apps Script 302 -> script.googleusercontent.com).
+           */
+          const response = await fetch(targetUrl, {
+            method: 'GET',
+            mode: 'cors',
+            credentials: 'omit',
+            redirect: 'follow',
+            cache: 'no-store',
+            signal: controller ? controller.signal : undefined,
+          });
+
+          const rawText = await response.text();
+          let data;
+          try {
+            data = JSON.parse(rawText);
+          } catch (_parseErr) {
+            const looksLikeHtml = /^\s*</.test(rawText);
+            renderMessageCard(
+              'error',
+              'Verification Service Access Error',
+              looksLikeHtml
+                ? 'The verification service returned a web page instead of verification data. Confirm the public Apps Script Web App is deployed with "Execute as: Me" and "Who has access: Anyone".'
+                : 'The verification service returned an unreadable response (HTTP ' + response.status + '). Please try again later.'
+            );
+            return;
+          }
+
+          if (data.status === 'RateLimited') {
+            renderMessageCard(
+              'error',
+              'Verification Rate Limit Reached',
+              data.message || 'Too many verification requests were made recently. Please wait one minute and try again.'
+            );
+            return;
+          }
+
+          if (data.status === 'ServiceUnavailable' || (!data.ok && !data.record && data.status !== 'Not Found' && data.status !== 'InvalidQuery')) {
+            renderMessageCard(
+              'error',
+              'Verification Service Temporarily Unavailable',
+              data.message || data.error || 'Unable to verify certificate at this time. Please try again shortly.'
+            );
+            return;
+          }
+
+          if (data.status === 'InvalidQuery') {
+            renderMessageCard(
+              'notfound',
+              'Invalid Certificate Identifier',
+              data.message || 'Enter a valid Certificate Control Number or Verification Reference ID.'
+            );
+            return;
+          }
+
+          if (data.record) {
+            resultCache.set(cacheKey, { savedAt: Date.now(), data: data });
+          }
+          renderCertificateResult(data);
+        } catch (err) {
+          if (err && err.name === 'AbortError') {
+            renderMessageCard(
+              'error',
+              'Verification Request Timed Out',
+              'The CHED-OPSD verification service did not respond within 20 seconds. Check your internet connection and try again.'
+            );
+          } else {
+            renderMessageCard(
+              'error',
+              'Connection Error',
+              'Unable to reach the CHED-OPSD verification service. Please check your internet connection or try again in a few moments.'
+            );
+          }
+        } finally {
+          if (timeoutId) window.clearTimeout(timeoutId);
+          setBusy(false);
+        }
+      }
+
+      formEl.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        const raw = String(inputEl.value || '').trim().toUpperCase();
+        inputEl.value = raw;
+        if (/^VER-[A-Z0-9-]+$/.test(raw)) {
+          executeVerification({ vid: raw, code: '' }, { updateUrl: true });
+        } else {
+          executeVerification({ vid: '', code: raw }, { updateUrl: true });
+        }
+      });
+
+      // Automatic verification when opened via QR code or direct certificate verification URL
+      (function initFromQueryString() {
+        const qp = new URLSearchParams(window.location.search);
+        const vidParam = String(qp.get('vid') || '').trim().toUpperCase();
+        const codeParam = String(qp.get('code') || '').trim().toUpperCase();
+
+        if (vidParam && vidParam !== 'PREVIEW') {
+          inputEl.value = vidParam;
+          executeVerification({ vid: vidParam, code: codeParam }, { isAutoLoad: true, updateUrl: false });
+        } else if (codeParam) {
+          inputEl.value = codeParam;
+          executeVerification({ vid: '', code: codeParam }, { isAutoLoad: true, updateUrl: false });
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>
